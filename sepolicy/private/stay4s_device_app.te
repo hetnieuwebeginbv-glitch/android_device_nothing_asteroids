@@ -1,0 +1,16 @@
+type stay4s_device_app, domain;
+type stay4s_device_app_file, file_type, data_file_type;
+
+app_domain(stay4s_device_app)
+net_domain(stay4s_device_app)
+
+allow stay4s_device_app stay4s_device_app_file:dir rw_dir_perms;
+allow stay4s_device_app stay4s_device_app_file:file rw_file_perms;
+
+allow stay4s_device_app self:tcp_socket create_stream_socket_perms;
+
+binder_use(stay4s_device_app)
+binder_call(stay4s_device_app, servicemanager)
+binder_call(stay4s_device_app, aethercore_app)
+
+allow stay4s_device_app system_server:fd use;

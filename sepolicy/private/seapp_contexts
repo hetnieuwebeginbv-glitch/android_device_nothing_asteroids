@@ -1,2 +1,11 @@
 # Glyph
 user=system seinfo=platform isPrivApp=true name=co.aospa.glyph domain=glyph_app type=system_app_data_file levelFrom=all
+
+# Stay4S AetherCore
+user=system seinfo=platform isPrivApp=true name=com.stay4s.aethercore domain=aethercore_app type=aethercore_app_file levelFrom=all
+
+# Stay4S Vault
+user=system seinfo=platform isPrivApp=true name=com.stay4s.vault domain=stay4s_device_app type=stay4s_device_app_file levelFrom=all
+
+# Stay4S Launcher
+user=system seinfo=platform isPrivApp=true name=com.stay4s.launcher domain=stay4s_device_app type=stay4s_device_app_file levelFrom=all

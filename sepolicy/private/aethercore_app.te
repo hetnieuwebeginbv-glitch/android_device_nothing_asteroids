@@ -1,0 +1,22 @@
+type aethercore_app, domain;
+type aethercore_app_file, file_type, data_file_type;
+
+app_domain(aethercore_app)
+net_domain(aethercore_app)
+
+allow aethercore_app aethercore_app_file:dir rw_dir_perms;
+allow aethercore_app aethercore_app_file:file rw_file_perms;
+
+allow aethercore_app self:tcp_socket create_stream_socket_perms;
+allow aethercore_app self:udp_socket create_socket_perms;
+
+userdebug_or_eng(`
+    allow aethercore_app self:capability sys_ptrace;
+')
+
+binder_use(aethercore_app)
+binder_call(aethercore_app, servicemanager)
+binder_call(aethercore_app, system_server)
+
+allow aethercore_app system_server:fd use;
+allow aethercore_app system_server:fifo_file rw_file_perms;

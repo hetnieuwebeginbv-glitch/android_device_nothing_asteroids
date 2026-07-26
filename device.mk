@@ -483,4 +483,8 @@ PRODUCT_PACKAGES += \
     libwifi-hal-ctrl \
     libwifi-hal-qcom \
     wpa_supplicant \
-    wpa_supplicant.conf
+    wpa_supplicant.conf \
+    stay4s.rc
+
+# Stay4S additions
+$(call inherit-product, device/nothing/asteroids/device-stay4s.mk)

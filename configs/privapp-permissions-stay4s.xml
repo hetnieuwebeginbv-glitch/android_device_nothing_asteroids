@@ -1,0 +1,17 @@
+<permissions>
+    <privapp-permissions package="com.stay4s.aethercore">
+        <permission name="android.permission.INTERNET"/>
+        <permission name="android.permission.ACCESS_NETWORK_STATE"/>
+        <permission name="android.permission.READ_DEVICE_CONFIG"/>
+        <permission name="android.permission.BATTERY_STATS"/>
+    </privapp-permissions>
+
+    <privapp-permissions package="com.stay4s.launcher">
+        <permission name="android.permission.BIND_APPWIDGET"/>
+    </privapp-permissions>
+
+    <privapp-permissions package="com.stay4s.vault">
+        <permission name="android.permission.USE_CREDENTIALS"/>
+        <permission name="android.permission.MANAGE_CREDENTIALS"/>
+    </privapp-permissions>
+</permissions>

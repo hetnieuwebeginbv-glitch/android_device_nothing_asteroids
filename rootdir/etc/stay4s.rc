@@ -1,0 +1,10 @@
+# Stay4S AetherCore service
+service aethercore /system/priv-app/AetherCore/AetherCore.apk
+    class main
+    user system
+    group system
+    seclabel u:r:aethercore_app:s0
+    oneshot
+
+on property:sys.boot_completed=1
+    start aethercore
