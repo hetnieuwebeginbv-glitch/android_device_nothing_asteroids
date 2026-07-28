@@ -1,0 +1,38 @@
+# Stay4S Grok Agent — SELinux domain for com.stay4s.grok (:agent)
+# Scale-up GO 2026-07-28 · H23 lineage-23.2
+# Source: GrokPhone_Integrated/grok_integration + AetherCore binding
+
+type grok_agent, domain;
+type grok_agent_data_file, file_type, data_file_type;
+
+app_domain(grok_agent)
+net_domain(grok_agent)
+
+# Data
+allow grok_agent grok_agent_data_file:dir create_dir_perms;
+allow grok_agent grok_agent_data_file:file create_file_perms;
+
+# Binder / system
+binder_use(grok_agent)
+binder_call(grok_agent, system_server)
+binder_call(grok_agent, servicemanager)
+
+# AIDL to AetherCore
+binder_call(grok_agent, aethercore_app)
+binder_call(aethercore_app, grok_agent)
+allow grok_agent aethercore_app:service_manager find;
+
+# Services commonly needed by privileged agent UI
+allow grok_agent system_server:service_manager find;
+
+# Properties (read)
+get_prop(grok_agent, system_prop)
+get_prop(grok_agent, product_prop)
+
+# Network only after product policy (local-first); sockets allowed for opt-in cloud
+allow grok_agent self:tcp_socket create_stream_socket_perms;
+allow grok_agent self:udp_socket create_socket_perms;
+
+userdebug_or_eng(`
+    allow grok_agent self:capability sys_ptrace;
+')
