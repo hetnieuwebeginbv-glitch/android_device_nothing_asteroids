@@ -1,10 +1,17 @@
-# Stay4S AetherCore service
-service aethercore /system/priv-app/AetherCore/AetherCore.apk
-    class main
-    user system
-    group system
-    seclabel u:r:aethercore_app:s0
-    oneshot
-
-on property:sys.boot_completed=1
-    start aethercore
+# Stay4S init hooks
+#
+# Hier stond een init-service die AetherCore probeerde te starten door een APK
+# uit te voeren. Dat kan niet: init doet execve op een binary, en een APK is
+# geen uitvoerbaar bestand. De service faalde dus bij elke boot.
+#
+# Het is ook niet nodig. AetherCore is een gebonden dienst met een intent-filter
+# op com.stay4s.aethercore.IAetherCoreService, beschermd door de signature-
+# permissie com.stay4s.permission.USE_AETHERCORE. Android start hem vanzelf
+# zodra Grok eraan bindt via AIDL.
+#
+# Grok zelf draait met android:persistent="true" en heeft een boot receiver
+# op BOOT_COMPLETED en LOCKED_BOOT_COMPLETED. Ook daar is init niet bij nodig.
+#
+# Dit bestand blijft bestaan als plek voor toekomstige Stay4S init-hooks die
+# wel bij init horen, bijvoorbeeld het aanmaken van beschermde directories
+# voor een native component. Voeg hier niets toe voor gewone apps.
