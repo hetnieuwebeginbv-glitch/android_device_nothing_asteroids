@@ -1,0 +1,4 @@
+# Grok Edition seapp_contexts additions
+# These assign the grok_agent domain to the Grok process
+
+user=system seinfo=platform isPrivApp=true name=com.stay4s.grok domain=grok_agent type=grok_agent_data_file levelFrom=all

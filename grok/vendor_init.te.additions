@@ -1,0 +1,6 @@
+# Allow grok_agent to access necessary sysfs for Guardian (impact/tamper detection, etc.)
+# Add these rules to vendor_init.te or the appropriate file if not already present.
+
+# Example (adjust to your actual policy):
+# allow grok_agent sysfs_sensors:file read;
+# allow grok_agent sysfs_battery_supply:file read;

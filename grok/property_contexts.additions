@@ -1,0 +1,5 @@
+# Grok Agent property contexts (add to vendor/property_contexts)
+
+ro\.grok\..*          u:object_r:grok_agent_prop:s0
+persist\.grok\..*     u:object_r:grok_agent_prop:s0
+grok\.agent\..*       u:object_r:grok_agent_prop:s0

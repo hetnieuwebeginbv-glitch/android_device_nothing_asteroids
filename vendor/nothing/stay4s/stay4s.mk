@@ -9,7 +9,7 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.stay4s.grokphone.enabled=true \
     ro.stay4s.target_device=asteroids \
     ro.stay4s.channel=integration \
-    ro.stay4s.version=0.1.0
+    ro.stay4s.version=0.6.0
 
 PRODUCT_PACKAGES += \
     Stay4S \
