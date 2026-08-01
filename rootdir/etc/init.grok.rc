@@ -1,0 +1,16 @@
+# init.grok.rc - Early boot support for the Grok Agent and Guardian
+#
+# This runs early to create protected directories and set properties.
+
+on post-fs-data
+    mkdir /data/vendor/grok 0700 system system
+    mkdir /data/vendor/grok/audit 0700 system system
+    restorecon_recursive /data/vendor/grok
+
+on early-boot
+    setprop ro.grok.agent.sandboxed true
+    setprop ro.grok.partnership.required true
+
+on property:sys.boot_completed=1
+    # Start the Grok Agent if not already started by the privileged app
+    # (the agent is usually started as a persistent foreground service)

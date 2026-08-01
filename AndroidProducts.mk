@@ -5,8 +5,10 @@
 
 PRODUCT_MAKEFILES := \
     $(LOCAL_DIR)/lineage_asteroids.mk \
-    $(LOCAL_DIR)/stay4s_asteroids.mk
+    $(LOCAL_DIR)/stay4s_asteroids.mk \
+    $(LOCAL_DIR)/stay4s_grok_edition.mk
 
 COMMON_LUNCH_CHOICES := \
     lineage_asteroids-userdebug \
-    stay4s_asteroids-userdebug
+    stay4s_asteroids-userdebug \
+    stay4s_grok_edition_asteroids-userdebug

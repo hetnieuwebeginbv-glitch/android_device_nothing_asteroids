@@ -1,0 +1,4 @@
+# Grok Edition additional file contexts
+# Add these to the device's file_contexts (or as a separate .additions file in policy build)
+
+/data/vendor/grok(/.*)?    u:object_r:grok_agent_data_file:s0
