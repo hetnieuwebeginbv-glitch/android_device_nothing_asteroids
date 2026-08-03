@@ -14,7 +14,10 @@ PRODUCT_PRODUCT_PROPERTIES += \
     ro.grok.privacy.model=extreme \
     ro.grok.cloud.advisor=opt_in_explicit_only
 
-PRODUCT_PACKAGES += Grok
+# Grok app (PRODUCT_PACKAGES += Grok) is intentionally NOT referenced yet: there is no
+# Soong module "Grok" in this tree (no Grok.apk + Android.bp module). A dangling package
+# reference would emit an unknown-module warning and silently install nothing. Add the
+# module here once the Grok APK lands (external app repo).
 
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/configs/privapp-permissions-grok.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-grok.xml \
@@ -23,4 +26,5 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/init.grok.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.grok.rc
 
-# Note: SELinux policies must be integrated separately via the grok/ directory.
+# Note: SELinux is wired via BoardConfig.mk (BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/grok,
+# grok/grok.te) plus grok rules merged into sepolicy/{vendor,private} context files.

@@ -1,3 +1,0 @@
-# Grok Agent property type (add to vendor/property.te)
-
-system_internal_prop(grok_agent_prop)

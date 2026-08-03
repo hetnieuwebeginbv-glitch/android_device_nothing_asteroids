@@ -14,7 +14,8 @@ PRODUCT_BRAND := Stay4S
 PRODUCT_MANUFACTURER := Nothing
 
 # === Pillar 1: Core Grok privileged system integration ===
-PRODUCT_PACKAGES += Grok
+# Grok app package deliberately not referenced until a "Grok" Soong module exists
+# (see stay4s_grok_common.mk note).
 
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.stay4s.grok.enabled=true \

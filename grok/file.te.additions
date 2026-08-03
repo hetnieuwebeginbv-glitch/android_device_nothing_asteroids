@@ -1,3 +1,0 @@
-# Grok Agent data file type (add to vendor/file.te if not present)
-
-type grok_agent_data_file, file_type, data_file_type, core_data_file_type;

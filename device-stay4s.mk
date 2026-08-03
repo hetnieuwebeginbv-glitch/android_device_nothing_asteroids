@@ -11,9 +11,10 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     stay4s.rc
 
-# Stay4S privileged permissions
-PRODUCT_COPY_FILES += \
-    device/nothing/asteroids/configs/privapp-permissions-stay4s.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/permissions/privapp-permissions-stay4s.xml
+# Stay4S privileged permissions are installed via the prebuilt_etc modules in
+# vendor/nothing/stay4s/Android.bp (privapp/default-permissions-stay4s.xml).
+# The old PRODUCT_COPY_FILES route was removed to avoid a duplicate install to
+# /product/etc/permissions/privapp-permissions-stay4s.xml (F3).
 
 # Stay4S build properties
 PRODUCT_PROPERTY_OVERRIDES += \
