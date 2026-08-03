@@ -1,5 +1,10 @@
 name: Stay4S sanity checks
 
+# Deze workflow is een structuurcontrole, geen buildvalidatie. Er wordt geen
+# Android-build en geen policy-build gedraaid; een groen vinkje bewijst alleen
+# dat verwachte bestanden bestaan en dat product-makefiles de verwachte regels
+# bevatten. Zie prompts/OPENCODE_WERKOPDRACHT_2026-08-04.md W4.
+
 on:
   push:
     branches:
@@ -36,23 +41,23 @@ jobs:
         run: |
           set -euo pipefail
 
-          grep -q 'stay4s_asteroids.mk' AndroidProducts.mk
-          grep -q 'stay4s_asteroids-userdebug' AndroidProducts.mk
-          grep -q 'PRODUCT_NAME := stay4s_asteroids' stay4s_asteroids.mk
-          grep -q 'device/nothing/asteroids/vendor/nothing/stay4s/stay4s.mk' lineage_asteroids.mk
-          grep -q 'PRODUCT_PACKAGES += \\' vendor/nothing/stay4s/stay4s.mk
-          grep -q 'Stay4S' vendor/nothing/stay4s/stay4s.mk
-          grep -q 'ro.stay4s.enabled=true' vendor/nothing/stay4s/stay4s.mk
+          grep -qE '^\s*\$\(LOCAL_DIR\)/stay4s_asteroids.mk' AndroidProducts.mk
+          grep -qE '^\s*stay4s_asteroids-userdebug' AndroidProducts.mk
+          grep -qE '^\s*PRODUCT_NAME\s*:= stay4s_asteroids' stay4s_asteroids.mk
+          grep -qE '^\s*\$\(call inherit-product-if-exists, device/nothing/asteroids/vendor/nothing/stay4s/stay4s.mk\)' stay4s_asteroids.mk
+          grep -qE '^\s*PRODUCT_PACKAGES\s*\+=' vendor/nothing/stay4s/stay4s.mk
+          grep -qE '^\s*Stay4S\s+\\' vendor/nothing/stay4s/stay4s.mk
+          grep -qE '^\s*ro\.stay4s\.enabled=true' vendor/nothing/stay4s/stay4s.mk
 
       - name: Validate Grok Edition product references
         run: |
           set -euo pipefail
 
-          grep -q 'stay4s_grok_edition.mk' AndroidProducts.mk
-          grep -q 'stay4s_grok_edition_asteroids-userdebug' AndroidProducts.mk
-          grep -q 'PRODUCT_NAME := stay4s_grok_edition_asteroids' stay4s_grok_edition.mk
-          grep -q 'inherit-product-if-exists, device/nothing/asteroids/stay4s_grok_common.mk' stay4s_grok_edition.mk
-          grep -q 'init/init.grok.rc' stay4s_grok_common.mk
+          grep -qE '^\s*\$\(LOCAL_DIR\)/stay4s_grok_edition.mk' AndroidProducts.mk
+          grep -qE '^\s*stay4s_grok_edition_asteroids-userdebug' AndroidProducts.mk
+          grep -qE '^\s*PRODUCT_NAME\s*:= stay4s_grok_edition_asteroids' stay4s_grok_edition.mk
+          grep -qE '^\s*\$\(call inherit-product-if-exists, device/nothing/asteroids/stay4s_grok_common.mk\)' stay4s_grok_edition.mk
+          grep -qE '\$\(LOCAL_PATH\)/init/init.grok.rc:' stay4s_grok_common.mk
 
       - name: Validate Soong module references
         run: |

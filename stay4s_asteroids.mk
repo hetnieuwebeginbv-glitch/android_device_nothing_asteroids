@@ -4,6 +4,7 @@
 #
 
 $(call inherit-product, device/nothing/asteroids/lineage_asteroids.mk)
+$(call inherit-product-if-exists, device/nothing/asteroids/vendor/nothing/stay4s/stay4s.mk)
 
 PRODUCT_NAME := stay4s_asteroids
 PRODUCT_MODEL := Stay4S GrokPhone
