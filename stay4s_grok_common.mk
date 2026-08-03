@@ -26,5 +26,4 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(LOCAL_PATH)/init/init.grok.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/init.grok.rc
 
-# Note: SELinux is wired via BoardConfig.mk (BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/grok,
-# grok/grok.te) plus grok rules merged into sepolicy/{vendor,private} context files.
+# Note: SELinux policies must be integrated separately via the grok/ directory.

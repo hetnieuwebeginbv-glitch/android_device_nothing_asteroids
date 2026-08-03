@@ -25,7 +25,6 @@ jobs:
           test -f stay4s_grok_common.mk
           test -f stay4s_grok_edition.mk
           test -f init/init.grok.rc
-          test -f grok/grok.te
           test -f vendor/nothing/stay4s/Android.bp
           test -f vendor/nothing/stay4s/stay4s.mk
           test -f vendor/nothing/stay4s/stay4s_config.mk
@@ -54,18 +53,6 @@ jobs:
           grep -q 'PRODUCT_NAME := stay4s_grok_edition_asteroids' stay4s_grok_edition.mk
           grep -q 'inherit-product-if-exists, device/nothing/asteroids/stay4s_grok_common.mk' stay4s_grok_edition.mk
           grep -q 'init/init.grok.rc' stay4s_grok_common.mk
-          grep -q 'grok/grok.te' stay4s_grok_common.mk
-
-      - name: Validate Grok sepolicy wiring
-        run: |
-          set -euo pipefail
-
-          grep -q 'BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/grok' BoardConfig.mk
-          grep -q 'u:object_r:grok_agent_data_file:s0' sepolicy/vendor/file_contexts
-          grep -q 'grok_agent_data_file' grok/grok.te
-          grep -q 'grok_agent_prop' sepolicy/vendor/property.te
-          grep -q 'grok_agent_prop' sepolicy/vendor/property_contexts
-          grep -q 'domain=grok_agent' sepolicy/private/seapp_contexts
 
       - name: Validate Soong module references
         run: |

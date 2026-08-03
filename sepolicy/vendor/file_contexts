@@ -52,6 +52,3 @@
 
 # ZRAM
 /data/per_boot(/.*)?    u:object_r:per_boot_file:s0
-
-# Grok Edition
-/data/vendor/grok(/.*)?    u:object_r:grok_agent_data_file:s0
